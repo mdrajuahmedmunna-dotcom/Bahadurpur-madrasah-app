@@ -7,44 +7,73 @@ import android.graphics.Color
 import android.view.Gravity
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.ScrollView
 
 class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        val scroll = ScrollView(this)
+
         val layout = LinearLayout(this)
         layout.orientation = LinearLayout.VERTICAL
-        layout.gravity = Gravity.CENTER
-        layout.setPadding(24, 40, 24, 40)
-        layout.setBackgroundColor(Color.WHITE)
+        layout.setPadding(24, 35, 24, 35)
+        layout.setBackgroundColor(Color.rgb(245, 248, 245))
 
-        val title = TextView(this)
-        title.text = "বাহাদুরপুর হাফিজিয়া আলিয়া মাদ্রাসা"
-        title.textSize = 25f
-        title.setTextColor(Color.rgb(0, 100, 60))
-        title.gravity = Gravity.CENTER
-        title.setPadding(10, 30, 10, 30)
+        fun addText(
+            text: String,
+            size: Float,
+            color: Int,
+            padding: Int
+        ) {
+            val view = TextView(this)
+            view.text = text
+            view.textSize = size
+            view.setTextColor(color)
+            view.gravity = Gravity.CENTER
+            view.setPadding(12, padding, 12, padding)
+            layout.addView(view)
+        }
 
-        val subtitle = TextView(this)
-        subtitle.text = "শিক্ষার আলোয় আলোকিত হোক জীবন"
-        subtitle.textSize = 17f
-        subtitle.setTextColor(Color.DKGRAY)
-        subtitle.gravity = Gravity.CENTER
-        subtitle.setPadding(10, 15, 10, 30)
+        addText(
+            "بাহাদুরপুর হাফিজিয়া আলিয়া মাদ্রাসা",
+            25f,
+            Color.rgb(0, 100, 60),
+            25
+        )
 
-        layout.addView(title)
-        layout.addView(subtitle)
+        addText(
+            "শিক্ষার আলোয় আলোকিত হোক জীবন",
+            17f,
+            Color.DKGRAY,
+            10
+        )
 
-        val notice = TextView(this)
-        notice.text = "মাদ্রাসার নোটিশ বোর্ড"
-        notice.textSize = 20f
-        notice.setTextColor(Color.BLACK)
-        notice.gravity = Gravity.CENTER
-        notice.setPadding(10, 30, 10, 30)
+        addText(
+            "━━━━━━━━━━━━━━━━",
+            18f,
+            Color.rgb(0, 120, 70),
+            10
+        )
 
-        layout.addView(notice)
+        addText("📢 নোটিশ বোর্ড", 22f, Color.BLACK, 25)
 
-        setContentView(layout)
+        addText(
+            "মাদ্রাসার সকল নোটিশ এখানে প্রকাশ করা হবে।",
+            16f,
+            Color.DKGRAY,
+            15
+        )
+
+        addText("🏫 মাদ্রাসা পরিচিতি", 20f, Color.rgb(0, 100, 60), 20)
+        addText("👨‍🏫 শিক্ষক ও কর্মচারী", 20f, Color.BLACK, 15)
+        addText("🎓 শিক্ষার্থীদের তথ্য", 20f, Color.BLACK, 15)
+        addText("📚 ক্লাস রুটিন", 20f, Color.BLACK, 15)
+        addText("📝 পরীক্ষার ফলাফল", 20f, Color.BLACK, 15)
+        addText("☎ যোগাযোগ", 20f, Color.BLACK, 15)
+
+        scroll.addView(layout)
+        setContentView(scroll)
     }
 }
