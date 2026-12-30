@@ -3,9 +3,9 @@ name: Build Bahadurpur Madrasah App
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
   workflow_dispatch:
 
 jobs:
@@ -23,9 +23,7 @@ jobs:
           java-version: '17'
 
       - name: Setup Android SDK
-  uses: android-actions/setup-android@v3
-  with:
-    accept-android-sdk-licenses: true
+        uses: android-actions/setup-android@v3
 
       - name: Accept Android Licenses
         run: yes | sdkmanager --licenses
