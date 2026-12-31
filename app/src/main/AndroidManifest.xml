@@ -1,9 +1,9 @@
-
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
         android:allowBackup="true"
         android:label="বাহাদুরপুর হাফিজিয়া আলিয়া মাদ্রাসা"
+        android:icon="@drawable/madrasa_logo"
         android:theme="@style/AppTheme"
         android:supportsRtl="true">
 
